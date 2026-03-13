@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Nikhil & Vaishnavi 💕 4 Years</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #C0392B;
+  --deep-red: #7B0D1E;
+  --violet: #6B2D8B;
+  --deep-violet: #3D1157;
+  --rose: #E8547A;
+  --blush: #F4A7B9;
+  --white: #FFF8F8;
+  --gold: #D4AF6A;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: #1a0630;
+  color: var(--white);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+/* PETALS */
+.petals-container { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
+.petal { position: absolute; top: -40px; font-size: 18px; animation: fall linear infinite; opacity: .7; }
+@keyframes fall {
+  0%   { transform: translateY(-40px) rotate(0deg); opacity: .8; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--deep-violet) 0%, var(--deep-red) 50%, var(--violet) 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 40px 24px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(192,57,43,.25) 0%, transparent 70%);
+  animation: hpulse 3s ease-in-out infinite;
+}
+@keyframes hpulse { 0%,100%{ opacity:.5; transform:scale(1); } 50%{ opacity:1; transform:scale(1.08); } }
+.hero-badge { font-family:'Dancing Script',cursive; font-size:15px; color:var(--gold); letter-spacing:3px; text-transform:uppercase; margin-bottom:16px; animation:fadeUp 1s ease both; }
+.hero-number {
+  font-family:'Playfair Display',serif; font-size:110px; font-weight:700; line-height:1;
+  background:linear-gradient(135deg,var(--white) 0%,var(--blush) 50%,var(--gold) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  animation:fadeUp 1s .2s ease both;
+}
+.hero-number::after {
+  content:'YEARS'; display:block; font-size:22px; font-weight:400; letter-spacing:10px;
+  background:linear-gradient(135deg,var(--blush),var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.hero-title { font-family:'Dancing Script',cursive; font-size:32px; color:var(--white); margin:12px 0 8px; animation:fadeUp 1s .4s ease both; }
+.hero-date { font-size:14px; letter-spacing:4px; color:var(--blush); text-transform:uppercase; margin-bottom:32px; animation:fadeUp 1s .6s ease both; }
+.heart-big { font-size:64px; display:block; animation:heartbeat 1.5s ease-in-out infinite, fadeUp 1s .8s ease both; }
+@keyframes heartbeat { 0%,100%{ transform:scale(1); } 14%{ transform:scale(1.15); } 28%{ transform:scale(1); } 42%{ transform:scale(1.1); } 70%{ transform:scale(1); } }
+.scroll-hint { position:absolute; bottom:28px; font-size:12px; letter-spacing:3px; color:var(--blush); opacity:.7; animation:bounce 2s infinite; text-transform:uppercase; }
+@keyframes bounce { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(8px); } }
+@keyframes fadeUp { from{ opacity:0; transform:translateY(30px); } to{ opacity:1; transform:translateY(0); } }
+
+/* COUNTER */
+.counter-section { background:linear-gradient(180deg,var(--deep-violet) 0%,#120225 100%); padding:60px 24px; text-align:center; }
+.section-label { font-family:'Dancing Script',cursive; font-size:14px; color:var(--gold); letter-spacing:3px; text-transform:uppercase; margin-bottom:8px; opacity:.8; }
+.section-title {
+  font-family:'Playfair Display',serif; font-size:30px; line-height:1.2; margin-bottom:24px;
+  background:linear-gradient(135deg,var(--white),var(--blush));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.counter-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px; }
+.counter-card {
+  background:linear-gradient(135deg,rgba(192,57,43,.15),rgba(107,45,139,.15));
+  border:1px solid rgba(244,167,185,.2); border-radius:20px; padding:24px 12px;
+  opacity:0; transform:translateY(30px); transition:opacity .7s ease, transform .7s ease;
+}
+.counter-card.vis { opacity:1; transform:translateY(0); }
+.counter-num { font-family:'Playfair Display',serif; font-size:42px; font-weight:700; color:var(--rose); display:block; line-height:1; }
+.counter-label { font-size:12px; letter-spacing:2px; color:var(--blush); text-transform:uppercase; margin-top:6px; display:block; }
+
+/* STORY SECTION */
+.story-section { background:#0f0020; }
+.story-intro { padding:60px 24px 40px; text-align:center; }
+
+/* Each photo block = full-screen moment */
+.story-block {
+  min-height:100vh;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:0 0 60px; position:relative; overflow:hidden;
+}
+.story-block:nth-child(odd)  { background:linear-gradient(180deg,#0f0020 0%,#2a0818 100%); }
+.story-block:nth-child(even) { background:linear-gradient(180deg,#180030 0%,#3D1157 100%); }
+
+/* Photo frame — starts off-screen */
+.photo-frame {
+  width:100%; position:relative; overflow:hidden;
+  opacity:0;
+  transition:opacity .95s cubic-bezier(.22,1,.36,1), transform .95s cubic-bezier(.22,1,.36,1), filter .95s ease;
+}
+.photo-frame[data-dir="left"]  { transform:translateX(-90px) scale(.92); filter:blur(8px) brightness(.55); }
+.photo-frame[data-dir="right"] { transform:translateX(90px)  scale(.92); filter:blur(8px) brightness(.55); }
+.photo-frame.entered { opacity:1; transform:translateX(0) scale(1) !important; filter:blur(0) brightness(1) !important; }
+
+.photo-frame img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; }
+.photo-placeholder-new {
+  width:100%; aspect-ratio:3/4;
+  background:linear-gradient(135deg,rgba(192,57,43,.25),rgba(107,45,139,.25));
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+}
+.photo-placeholder-new .ph-icon { font-size:56px; }
+.photo-placeholder-new .ph-label { font-family:'Dancing Script',cursive; font-size:20px; color:var(--blush); opacity:.7; }
+
+/* Gradient overlay on photo */
+.photo-frame::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:50%;
+  background:linear-gradient(0deg,rgba(0,0,0,.88) 0%,transparent 100%);
+  pointer-events:none;
+}
+
+/* Photo number badge */
+.photo-num {
+  position:absolute; top:18px; right:18px; z-index:4;
+  width:36px; height:36px; border-radius:50%;
+  background:rgba(192,57,43,.7); border:1.5px solid rgba(244,167,185,.4);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif; font-size:14px; color:var(--white);
+  backdrop-filter:blur(4px);
+}
+
+/* Inner caption on photo */
+.photo-caption-inner {
+  position:absolute; bottom:0; left:0; right:0; z-index:5;
+  padding:12px 18px 22px;
+  font-family:'Dancing Script',cursive; font-size:18px; color:var(--white);
+  opacity:0; transform:translateY(12px);
+  transition:opacity .7s .7s ease, transform .7s .7s ease;
+}
+.photo-frame.entered .photo-caption-inner { opacity:1; transform:translateY(0); }
+
+/* Dialogue bubble */
+.dialogue-wrap {
+  padding:0 20px; margin-top:-16px; position:relative; z-index:6;
+  opacity:0; transform:translateY(44px);
+  transition:opacity .85s ease, transform .85s ease;
+}
+.dialogue-wrap.entered { opacity:1; transform:translateY(0); }
+
+.bubble {
+  background:linear-gradient(135deg,rgba(192,57,43,.22),rgba(107,45,139,.18));
+  border:1px solid rgba(232,84,122,.3);
+  border-radius:6px 24px 24px 24px;
+  padding:24px 22px 18px; position:relative;
+  backdrop-filter:blur(8px);
+  box-shadow:0 10px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.bubble::before {
+  content:'\201C';
+  position:absolute; top:-14px; left:14px;
+  font-family:'Playfair Display',serif;
+  font-size:64px; color:var(--rose); opacity:.28; line-height:1;
+}
+.bubble-text { font-size:16px; line-height:1.9; color:var(--white); font-style:italic; position:relative; z-index:1; }
+.bubble-author { display:block; margin-top:14px; font-family:'Dancing Script',cursive; font-size:16px; color:var(--gold); text-align:right; }
+
+/* Block divider */
+.block-divider { text-align:center; padding:8px 0; font-size:18px; color:var(--rose); opacity:.35; letter-spacing:12px; }
+
+/* LOVE LANGUAGES */
+.lang-section { background:linear-gradient(180deg,#2a0818 0%,var(--deep-violet) 100%); padding:60px 24px; }
+.lang-card {
+  background:rgba(255,248,248,.05); border:1px solid rgba(232,84,122,.22);
+  border-radius:24px; padding:26px 20px; margin-bottom:20px; position:relative; overflow:hidden;
+  opacity:0; transform:translateY(36px); transition:opacity .7s ease, transform .7s ease;
+}
+.lang-card.vis { opacity:1; transform:translateY(0); }
+.lang-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--red),var(--violet),var(--rose)); }
+.lang-icon { font-size:34px; display:block; margin-bottom:10px; }
+.lang-name { font-family:'Playfair Display',serif; font-size:20px; color:var(--rose); margin-bottom:8px; }
+.lang-desc { font-size:15px; line-height:1.8; color:rgba(255,248,248,.85); font-style:italic; }
+.lang-quote { margin-top:14px; padding:12px 16px; background:rgba(192,57,43,.15); border-left:3px solid var(--rose); border-radius:0 12px 12px 0; font-size:14px; color:var(--blush); font-style:italic; line-height:1.7; }
+
+/* WORDS FOR HER */
+.words-section { background:linear-gradient(180deg,var(--deep-violet) 0%,#0f0020 100%); padding:60px 24px; text-align:center; }
+.word-card {
+  background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(192,57,43,.1));
+  border:1px solid rgba(244,167,185,.15); border-radius:20px; padding:28px 22px; margin-bottom:20px;
+  opacity:0; transform:translateY(32px); transition:opacity .7s ease, transform .7s ease;
+}
+.word-card.vis { opacity:1; transform:translateY(0); }
+.word-title { font-family:'Playfair Display',serif; font-size:22px; color:var(--rose); margin-bottom:4px; font-style:italic; }
+.word-meaning { font-size:12px; letter-spacing:2px; color:var(--gold); text-transform:uppercase; margin-bottom:12px; opacity:.8; }
+.word-desc { font-size:15px; line-height:1.8; color:rgba(255,248,248,.85); font-style:italic; }
+
+/* PROMISE */
+.promise-section { background:linear-gradient(160deg,var(--deep-red),var(--deep-violet)); padding:80px 24px; text-align:center; position:relative; overflow:hidden; }
+.promise-section::before { content:'♥'; position:absolute; font-size:280px; opacity:.03; top:50%; left:50%; transform:translate(-50%,-50%); animation:hpulse 4s ease-in-out infinite; }
+.promise-text { font-family:'Playfair Display',serif; font-size:20px; line-height:1.9; color:var(--white); font-style:italic; position:relative; z-index:1; }
+.promise-text em { color:var(--rose); font-style:normal; }
+.signature { font-family:'Dancing Script',cursive; font-size:36px; color:var(--gold); margin-top:32px; display:block; animation:heartbeat 2s ease-in-out infinite; }
+.divider { display:flex; align-items:center; gap:16px; margin:40px 0; opacity:.4; }
+.divider::before,.divider::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--blush)); }
+.divider::after { background:linear-gradient(90deg,var(--blush),transparent); }
+
+/* NAMES */
+.names-row {
+  display:flex; align-items:center; justify-content:center; gap:14px;
+  margin: 18px 0 6px;
+  animation: fadeUp 1s .35s ease both;
+}
+.name-tag {
+  font-family:'Dancing Script',cursive;
+  font-size:30px; font-weight:700;
+  line-height:1;
+}
+.name-nikhil {
+  background:linear-gradient(135deg,#fff 0%,var(--blush) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.name-vaishnavi {
+  background:linear-gradient(135deg,var(--rose) 0%,var(--gold) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.name-heart {
+  font-size:28px;
+  animation: heartbeat 1.4s ease-in-out infinite;
+  display:inline-block;
+}
+.name-ampersand {
+  font-family:'Playfair Display',serif;
+  font-size:22px; color:var(--gold); opacity:.8;
+}
+
+.sparkle { position:fixed; pointer-events:none; z-index:9998; font-size:20px; animation:spark 1s ease-out forwards; }
+@keyframes spark { 0%{opacity:1;transform:scale(0) translateY(0)} 50%{opacity:1;transform:scale(1.3) translateY(-30px)} 100%{opacity:0;transform:scale(.5) translateY(-60px)} }
+</style>
+</head>
+<body>
+
+<div class="petals-container" id="petals"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✦ Our Love Story ✦</div>
+  <div class="hero-number">4</div>
+  <div class="names-row">
+    <span class="name-tag name-nikhil">Nikhil</span>
+    <span class="name-heart">💕</span>
+    <span class="name-tag name-vaishnavi">Vaishnavi</span>
+  </div>
+  <div class="hero-title">Years of Pure Magic</div>
+  <div class="hero-date">14 March 2021 — 14 March 2025</div>
+  <span class="heart-big">🌹</span>
+  <div class="scroll-hint">↓ Scroll ↓</div>
+</section>
+
+<!-- COUNTER -->
+<section class="counter-section">
+  <div class="section-label">Nikhil &amp; Vaishnavi</div>
+  <div class="section-title">4 Years in Numbers</div>
+  <div class="counter-grid">
+    <div class="counter-card"><span class="counter-num" id="cdays">0</span><span class="counter-label">Days Together</span></div>
+    <div class="counter-card"><span class="counter-num" id="chours">0</span><span class="counter-label">Hours of Love</span></div>
+    <div class="counter-card"><span class="counter-num">∞</span><span class="counter-label">Memories Made</span></div>
+    <div class="counter-card"><span class="counter-num">1</span><span class="counter-label">Person I Choose</span></div>
+  </div>
+</section>
+
+<!-- PHOTO STORY -->
+<section class="story-section">
+  <div class="story-intro">
+    <div class="section-label">Nikhil &amp; Vaishnavi</div>
+    <div class="section-title">Every Photo, a Chapter</div>
+  </div>
+
+  <!-- 1 -->
+  <div class="story-block">
+    <div class="photo-frame" data-dir="left">
+      <span class="photo-num">01</span>
+      <img src="1.jpeg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Photo 1">
+      <div class="photo-placeholder-new" style="display:none"><span class="ph-icon">📸</span><span class="ph-label">Add Photo 1</span></div>
+      <div class="photo-caption-inner">The very first chapter… 💫</div>
+    </div>
+    <div class="dialogue-wrap" data-delay="400">
+      <div class="bubble">
+        <div class="bubble-text">You walked into my life so quietly, like a secret the universe had been keeping for years. And the moment I saw you, I understood every 'almost' that never worked out before.</div>
+        <span class="bubble-author">— Nikhil, 14 March 2021 🌹</span>
+      </div>
+    </div>
+  </div>
+  <div class="block-divider">♥ · · ♥ · · ♥</div>
+
+  <!-- 2 -->
+  <div class="story-block">
+    <div class="photo-frame" data-dir="right">
+      <span class="photo-num">02</span>
+      <img src="2.jpeg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Photo 2">
+      <div class="photo-placeholder-new" style="display:none"><span class="ph-icon">📸</span><span class="ph-label">Add Photo 2</span></div>
+      <div class="photo-caption-inner">Your smile rewrote everything 🌸</div>
+    </div>
+    <div class="dialogue-wrap" data-delay="400">
+      <div class="bubble">
+        <div class="bubble-text">There is a particular kind of joy that only you bring — the kind that doesn't announce itself, but settles inside your chest and stays there. I carry it everywhere now.</div>
+        <span class="bubble-author">— Nikhil, every single day 💕</span>
+      </div>
+    </div>
+  </div>
+  <div class="block-divider">♥ · · ♥ · · ♥</div>
+
+  <!-- 3 -->
+  <div class="story-block">
+    <div class="photo-frame" data-dir="left">
+      <span class="photo-num">03</span>
+      <img src="3.jpeg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Photo 3">
+      <div class="photo-placeholder-new" style="display:none"><span class="ph-icon">📸</span><span class="ph-label">Add Photo 3</span></div>
+      <div class="photo-caption-inner">You made every place feel like home 🏡</div>
+    </div>
+    <div class="dialogue-wrap" data-delay="400">
+      <div class="bubble">
+        <div class="bubble-text">I didn't know what home felt like until I heard your laugh. Not a place — a person. You are the softest place I've ever landed, and I never want to leave.</div>
+        <span class="bubble-author">— Vaishnavi, softly 🌙</span>
+      </div>
+    </div>
+  </div>
+  <div class="block-divider">♥ · · ♥ · · ♥</div>
+
+  <!-- 4 -->
+  <div class="story-block">
+    <div class="photo-frame" data-dir="right">
+      <span class="photo-num">04</span>
+      <img src="4.jpeg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Photo 4">
+      <div class="photo-placeholder-new" style="display:none"><span class="ph-icon">📸</span><span class="ph-label">Add Photo 4</span></div>
+      <div class="photo-caption-inner">The laughter that never faded 😂❤️</div>
+    </div>
+    <div class="dialogue-wrap" data-delay="400">
+      <div class="bubble">
+        <div class="bubble-text">Every time you laugh, the whole room becomes a better place. And every time you laugh because of something I said — I quietly think: this is the whole point of me being alive.</div>
+        <span class="bubble-author">— Nikhil, 3am 🌙</span>
+      </div>
+    </div>
+  </div>
+  <div class="block-divider">♥ · · ♥ · · ♥</div>
+
+  <!-- 5 -->
+  <div class="story-block">
+    <div class="photo-frame" data-dir="left">
+      <span class="photo-num">05</span>
+      <img src="5.jpeg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Photo 5">
+      <div class="photo-placeholder-new" style="display:none"><span class="ph-icon">📸</span><span class="ph-label">Add Photo 5</span></div>
+      <div class="photo-caption-inner">Together in every season 🌸🍂</div>
+    </div>
+    <div class="dialogue-wrap" data-delay="400">
+      <div class="bubble">
+        <div class="bubble-text">In summer you are warmth, in winter you are fire. In every season, in every silence, in every ordinary Tuesday — you are the thing that makes it all worth feeling.</div>
+        <span class="bubble-author">— Vaishnavi, always ✨</span>
+      </div>
+    </div>
+  </div>
+  <div class="block-divider">♥ · · ♥ · · ♥</div>
+
+  <!-- 6 -->
+  <div class="story-block">
+    <div class="photo-frame" data-dir="right">
+      <span class="photo-num">06</span>
+      <img src="6.jpeg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Photo 6">
+      <div class="photo-placeholder-new" style="display:none"><span class="ph-icon">📸</span><span class="ph-label">Add Photo 6</span></div>
+      <div class="photo-caption-inner">My favourite view — always you 🌹</div>
+    </div>
+    <div class="dialogue-wrap" data-delay="400">
+      <div class="bubble">
+        <div class="bubble-text">I have looked at sunsets and oceans and city lights. But nothing has ever been as beautiful as the way you look when you don't know I'm watching.</div>
+        <span class="bubble-author">— Nikhil, lovingly 💗</span>
+      </div>
+    </div>
+  </div>
+  <div class="block-divider">♥ · · ♥ · · ♥</div>
+
+  <!-- 7 -->
+  <div class="story-block">
+    <div class="photo-frame" data-dir="left">
+      <span class="photo-num">07</span>
+      <img src="1.jpeg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Photo 7">
+      <div class="photo-placeholder-new" style="display:none"><span class="ph-icon">📸</span><span class="ph-label">Add Photo 7</span></div>
+      <div class="photo-caption-inner">You are my favourite adventure 🌍</div>
+    </div>
+    <div class="dialogue-wrap" data-delay="400">
+      <div class="bubble">
+        <div class="bubble-text">I don't want to travel the whole world. I just want to explore every version of you — every thought, every dream, every hidden corner of who you are.</div>
+        <span class="bubble-author">— Nikhil, dreaming 🌙</span>
+      </div>
+    </div>
+  </div>
+  <div class="block-divider">♥ · · ♥ · · ♥</div>
+
+  <!-- 8 -->
+  <div class="story-block">
+    <div class="photo-frame" data-dir="right">
+      <span class="photo-num">08</span>
+      <img src="2.jpeg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Photo 8">
+      <div class="photo-placeholder-new" style="display:none"><span class="ph-icon">📸</span><span class="ph-label">Add Photo 8</span></div>
+      <div class="photo-caption-inner">Every sunset, better with you 🌅</div>
+    </div>
+    <div class="dialogue-wrap" data-delay="400">
+      <div class="bubble">
+        <div class="bubble-text">You make even the most ordinary endings feel like magic. You are my golden hour, my favourite light, in every single day I've been lucky enough to live beside you.</div>
+        <span class="bubble-author">— Vaishnavi, blushing 🌸</span>
+      </div>
+    </div>
+  </div>
+  <div class="block-divider">♥ · · ♥ · · ♥</div>
+
+  <!-- 9 -->
+  <div class="story-block">
+    <div class="photo-frame" data-dir="left">
+      <span class="photo-num">09</span>
+      <img src="3.jpeg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Photo 9">
+      <div class="photo-placeholder-new" style="display:none"><span class="ph-icon">📸</span><span class="ph-label">Add Photo 9</span></div>
+      <div class="photo-caption-inner">Still falling, every single day 💫</div>
+    </div>
+    <div class="dialogue-wrap" data-delay="400">
+      <div class="bubble">
+        <div class="bubble-text">Four years and I am still falling for you. Not the reckless fall of the beginning — but a deeper, quieter fall. The kind where I choose you more deliberately with every passing day.</div>
+        <span class="bubble-author">— Nikhil, always choosing you ❤️</span>
+      </div>
+    </div>
+  </div>
+  <div class="block-divider">♥ · · ♥ · · ♥</div>
+
+  <!-- 10 -->
+  <div class="story-block">
+    <div class="photo-frame" data-dir="right">
+      <span class="photo-num">10</span>
+      <img src="4.jpeg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Photo 10">
+      <div class="photo-placeholder-new" style="display:none"><span class="ph-icon">📸</span><span class="ph-label">Add Photo 10</span></div>
+      <div class="photo-caption-inner">Us. Always. Forever. 💍</div>
+    </div>
+    <div class="dialogue-wrap" data-delay="400">
+      <div class="bubble">
+        <div class="bubble-text">If I had to do it all again — every tear, every uncertain night, every mile of waiting — I would do it in a heartbeat. Because every road led me here. To you. And here is the only place I want to be.</div>
+        <span class="bubble-author">— Nikhil &amp; Vaishnavi, forever 💕</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOVE LANGUAGES -->
+<section class="lang-section">
+  <div class="section-label">Nikhil &amp; Vaishnavi</div>
+  <div class="section-title">Our Love Languages</div>
+  <div class="lang-card">
+    <span class="lang-icon">🤗</span>
+    <div class="lang-name">Words of Affirmation</div>
+    <div class="lang-desc">Your words reach the deepest corners of my heart. They are not just sounds — they are the softest light that guides me home.</div>
+    <div class="lang-quote">"You are the sentence I keep re-reading because it's my favourite."</div>
+  </div>
+  <div class="lang-card">
+    <span class="lang-icon">⏳</span>
+    <div class="lang-name">Quality Time</div>
+    <div class="lang-desc">Time is the only thing that cannot be returned. And you choose to spend it with me. That is the most precious gift in this lifetime.</div>
+    <div class="lang-quote">"I don't want to go everywhere. I just want to go where you are."</div>
+  </div>
+  <div class="lang-card">
+    <span class="lang-icon">🤝</span>
+    <div class="lang-name">Physical Touch</div>
+    <div class="lang-desc">In your arms, all noise becomes silence. A gentle touch from you holds more warmth than the brightest fire.</div>
+    <div class="lang-quote">"Your hand in mine feels like the answer to every question I forgot to ask."</div>
+  </div>
+  <div class="lang-card">
+    <span class="lang-icon">🎁</span>
+    <div class="lang-name">Acts of Service</div>
+    <div class="lang-desc">Every small thing you do for me is a love letter written in action. Love is not just what we say — it is what we do.</div>
+    <div class="lang-quote">"The most romantic thing you ever did was simply show up for me."</div>
+  </div>
+  <div class="lang-card">
+    <span class="lang-icon">✨</span>
+    <div class="lang-name">Receiving Gifts</div>
+    <div class="lang-desc">Not for the gift itself, but because you saw something and thought of me. Being in someone's thoughts is the most tender kind of love.</div>
+    <div class="lang-quote">"You carry me in your heart even when I'm not around."</div>
+  </div>
+</section>
+
+<!-- WORDS FOR HER -->
+<section class="words-section">
+  <div class="section-label">Just for Vaishnavi</div>
+  <div class="section-title">Words Beautiful Enough for You</div>
+  <div class="word-card">
+    <div class="word-title">Saudade</div>
+    <div class="word-meaning">Portuguese · A tender longing</div>
+    <div class="word-desc">Even when you are beside me, I already miss the future versions of you I haven't met yet. That is how deeply I love every version of you yet to come.</div>
+  </div>
+  <div class="word-card">
+    <div class="word-title">Forelsket</div>
+    <div class="word-meaning">Norwegian · The euphoria of falling in love</div>
+    <div class="word-desc">That electric moment when I realized you were not just someone in my life — you were the reason my life changed colour. Everything was suddenly brighter.</div>
+  </div>
+  <div class="word-card">
+    <div class="word-title">Ya'aburnee</div>
+    <div class="word-meaning">Arabic · May you outlive me</div>
+    <div class="word-desc">An ancient way of saying: I love you so deeply I cannot bear the thought of a world without you in it. I hope you outlive every version of my heart.</div>
+  </div>
+  <div class="word-card">
+    <div class="word-title">Meraki</div>
+    <div class="word-meaning">Greek · Doing something with soul and love</div>
+    <div class="word-desc">Everything you do, you do with your whole heart. You love with meraki — completely, without reservation. And that is the most beautiful thing I know.</div>
+  </div>
+</section>
+
+<!-- PROMISE -->
+<section class="promise-section">
+  <div class="section-label">From Nikhil, with love</div>
+  <div class="section-title" style="-webkit-text-fill-color:var(--white);color:var(--white)">My Promise to You, Vaishnavi</div>
+  <div class="promise-text">
+    I promise to love you on the days when love is easy,<br>and on the days when it takes everything I have.<br><br>
+    I promise to be the one who <em>chooses you</em> — not because I have to, but because I cannot imagine choosing anyone else.<br><br>
+    I promise to remember <em>14th March, 2021</em> as the day my life became a better story.<br><br>
+    And I promise that <em>four years</em> is only the beginning of everything I want to give you, <em>Vaishnavi</em>.
+  </div>
+  <span class="signature">Nikhil 💕 Vaishnavi</span>
+  <div style="font-family:'Dancing Script',cursive;font-size:16px;color:var(--blush);opacity:.6;text-align:center;margin-top:6px;letter-spacing:1px">Happy 4th Anniversary 🌹</div>
+  <div class="divider"><span>♥</span></div>
+  <div style="font-family:'Dancing Script',cursive;font-size:22px;color:var(--blush);opacity:.7;text-align:center">
+    With all my love, always &amp; forever
+  </div>
+</section>
+
+<script>
+/* PETALS */
+const petalEmojis = ['🌸','🌹','💕','❤️','🌺','✨','💗','🌷'];
+const pc = document.getElementById('petals');
+function mkPetal() {
+  const el = document.createElement('div');
+  el.className = 'petal';
+  el.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.fontSize = (12 + Math.random() * 14) + 'px';
+  const d = 5 + Math.random() * 8;
+  el.style.animationDuration = d + 's';
+  el.style.animationDelay = (Math.random() * 3) + 's';
+  pc.appendChild(el);
+  setTimeout(() => el.remove(), (d + 4) * 1000);
+}
+setInterval(mkPetal, 700);
+for (let i = 0; i < 12; i++) setTimeout(mkPetal, i * 180);
+
+/* TAP SPARKLES */
+document.addEventListener('click', e => {
+  const s = ['💕','✨','🌹','❤️','💫','🌸'];
+  for (let i = 0; i < 6; i++) {
+    const el = document.createElement('div');
+    el.className = 'sparkle';
+    el.textContent = s[Math.floor(Math.random() * s.length)];
+    el.style.left = (e.clientX - 10 + (Math.random() - .5) * 50) + 'px';
+    el.style.top  = (e.clientY - 10 + (Math.random() - .5) * 50) + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1000);
+  }
+});
+
+/* COUNTER */
+const start = new Date('2021-03-14');
+const now = new Date();
+const totalDays = Math.floor((now - start) / 86400000);
+const totalHours = totalDays * 24;
+function animCount(el, target) {
+  let n = 0, step = Math.ceil(target / 70);
+  const t = setInterval(() => {
+    n = Math.min(n + step, target);
+    el.textContent = n.toLocaleString();
+    if (n >= target) clearInterval(t);
+  }, 25);
+}
+
+/* INTERSECTION OBSERVER */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+
+    if (el.classList.contains('counter-card')) {
+      el.classList.add('vis');
+      const nd = document.getElementById('cdays');
+      const nh = document.getElementById('chours');
+      if (nd && el.contains(nd)) animCount(nd, totalDays);
+      if (nh && el.contains(nh)) animCount(nh, totalHours);
+    }
+    if (el.classList.contains('photo-frame')) {
+      el.classList.add('entered');
+    }
+    if (el.classList.contains('dialogue-wrap')) {
+      const delay = parseInt(el.dataset.delay || 0);
+      setTimeout(() => el.classList.add('entered'), delay);
+    }
+    if (el.classList.contains('lang-card') || el.classList.contains('word-card')) {
+      el.classList.add('vis');
+    }
+    io.unobserve(el);
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(
+  '.counter-card, .photo-frame, .dialogue-wrap, .lang-card, .word-card'
+).forEach(el => io.observe(el));
+</script>
+</body>
+</html>
